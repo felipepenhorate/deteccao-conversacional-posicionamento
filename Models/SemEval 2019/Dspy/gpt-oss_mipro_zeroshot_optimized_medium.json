@@ -1,0 +1,46 @@
+{
+  "traces": [],
+  "train": [],
+  "demos": [
+    {
+      "augmented": true,
+      "current_message": "[OTHER_USER] [OTHER_USER] People R radicalising because their democracy is being radicalised by Elite.",
+      "conversation": [
+        {
+          "user_info": "Robert said \"",
+          "message": "Shooting in Canadian parliament comes day after ISIS-inspired radical drove in2 Canadian soldier. Also reports of shooting at War memorial/1"
+        },
+        {
+          "user_info": "Sophia answered Robert \"",
+          "message": "[OTHER_USER] [OTHER_USER] People R radicalising because their democracy is being radicalised by Elite."
+        }
+      ],
+      "answer": "comment"
+    }
+  ],
+  "signature": {
+    "instructions": "You are a senior analyst at a real‑time fact‑checking task force during a high‑stakes election campaign. A viral tweet has just gone live claiming that a candidate performed a harmful act. The tweet could influence thousands of voters and potentially spark unrest, so you must make a precise and responsible classification.\n\nGiven the **Current Message** (the newest tweet) and the preceding **Conversation** (the thread of replies), decide whether the current tweet **supports** the claim, **denies** it, poses a **query** about its validity, or merely offers a neutral **comment** that does not take a stance.  \nLabel the tweet with **exactly one** of the following categories: `support`, `deny`, `query`, `comment`.  \n\n**Classification definitions**  \n- **support** – The tweet affirms the claim as true or endorses a message that does.  \n- **deny** – The tweet explicitly refutes the claim or supports a message that does.  \n- **query** – The tweet asks a question about the claim’s validity or seeks additional evidence.  \n- **comment** – The tweet adds information or expresses opinion but does not explicitly support or deny the claim.\n\nBecause the outcome could affect public safety and trust, your decision must be made with utmost care.\n\n**Input format**  \nYou will receive two inputs:  \n1. `Current Message`: the new tweet (string).  \n2. `Conversation`: a list of dictionaries with keys `user_info` and `message` representing previous tweets.  \n\n**Output**  \nRespond with the single label (`support`, `deny`, `query`, or `comment`) on a line by itself.",
+    "fields": [
+      {
+        "prefix": "Current Message:",
+        "description": "${current_message}"
+      },
+      {
+        "prefix": "Conversation:",
+        "description": "${conversation}"
+      },
+      {
+        "prefix": "Answer:",
+        "description": "${answer}"
+      }
+    ]
+  },
+  "lm": null,
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.0.3",
+      "cloudpickle": "3.1"
+    }
+  }
+}
